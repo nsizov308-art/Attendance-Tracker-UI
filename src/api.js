@@ -1,8 +1,8 @@
-const base =
-  import.meta.env.VITE_API_URL ||
-  "https://attendance-tracking-uvlm.onrender.com/api";
+const base = import.meta.env.VITE_API_URL;
 
 export async function request(path, method = "GET", data) {
+  if (!base) throw new Error("Укажите VITE_API_URL в .env и перезапустите Vite.");
+
   const response = await fetch(base + "/" + path, {
     method,
     headers: data ? { "Content-Type": "application/json" } : {},
