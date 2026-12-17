@@ -28,6 +28,7 @@ export default function App() {
 
   return (
     <>
+      {Object.values(import.meta.glob("./Banners/index.js", { eager: true })).map(({ Banners }) => <Banners key="banners" page={page} />)}
       <header>
         <nav>
           <strong>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160">
+  <defs>
+    <path id="leaf" d="M0 0C-34-21 7-44-11-83 20-60-9-27 4 0Z"/>
+    <g id="coral" fill="none" stroke-linecap="round" stroke-width="7">
+      <path d="M0 0Q-3-18 2-38T3-60M0-15Q-23-18-20-42M2-28Q20-30 20-48M-19-30Q-31-30-30-41M0-43Q-11-46-10-55"/>
+    </g>
+    <linearGradient id="sand" x2="0" y2="1">
+      <stop stop-color="#ffe4a8"/><stop offset="1" stop-color="#eaa86c"/>
+    </linearGradient>
+  </defs>
+  <path fill="#0b466a" d="M0 105Q30 77 63 103T161 109T300 74V160H0Z"/>
+  <g fill="#159989">
+    <use href="#leaf" transform="translate(22 114) scale(1.2)"/>
+    <use href="#leaf" transform="translate(37 115) rotate(25) scale(.8)"/>
+    <use href="#leaf" transform="translate(287 116) rotate(-8) scale(1.34)"/>
+    <use href="#leaf" transform="translate(241 114) rotate(-24)"/>
+  </g>
+  <g fill="#50ce99">
+    <use href="#leaf" transform="translate(6 117) rotate(20)"/>
+    <use href="#leaf" transform="translate(277 113) rotate(23)"/>
+    <use href="#leaf" transform="translate(254 110) rotate(8) scale(.8)"/>
+  </g>
+  <use href="#coral" transform="translate(57 128) rotate(10)" stroke="#fa8277"/>
+  <use href="#coral" transform="translate(226 112) scale(.74)" stroke="#fdad68"/>
+  <path fill="#527e93" d="M0 124Q24 77 57 118Q85 97 108 129L300 112V160H0Z"/>
+  <path fill="url(#sand)" d="M0 119Q70 110 107 123T222 117T300 112V160H0Z"/>
+  <path fill="#efb778" d="M0 134Q62 122 149 143T300 125V160H0Z"/>
+  <g fill="#35657d">
+    <ellipse cx="22" cy="119" rx="23" ry="12"/><ellipse cx="282" cy="115" rx="28" ry="14"/>
+    <ellipse cx="253" cy="121" rx="13" ry="8"/>
+  </g>
+  <path fill="#fa7954" d="M82 135l7-12 2 12 13 3-13 3-5 12-5-11-14-2z"/>
+  <path d="M40 143h4m-12-5h1m83-3h3m22 13h5m29-9h2m28-8h5m40 13h3m26-10h4" stroke="#ad714c" opacity=".6" stroke-width="3" stroke-linecap="round"/>
+</svg>

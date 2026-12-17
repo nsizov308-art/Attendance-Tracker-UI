@@ -1,0 +1,90 @@
+.bug-game {
+  width: min(740px, 94vw);
+  padding: 0;
+  background: #fffbed;
+  border: none;
+  color: #233f2a;
+}
+.bug-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 18px 4%;
+}
+.bug-heading h2 {
+  font-size: clamp(18px, 4vw, 24px);
+}
+.bug-heading strong {
+  background: #dceec4;
+  border-radius: 20px;
+  padding: 6px 13px;
+  white-space: nowrap;
+  font-size: 15px;
+}
+.bug-field {
+  position: relative;
+  height: min(56dvh, 410px);
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  cursor: crosshair;
+  background:
+    url("../assets/grass.svg") center / 180px 150px,
+    radial-gradient(ellipse at 48% 46%, #cee98a, #a5cf74 65%, #76ad5b);
+}
+.bug-field button {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: crosshair;
+  color: #ff4935;
+  filter: drop-shadow(1px 3px 2px #20331365);
+}
+.bug-field .striped {
+  color: #ffca35;
+}
+.bug-field .blue {
+  color: #49c8ff;
+}
+.bug-field svg {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.bug-field .legs-a,
+.bug-field .legs-b {
+  animation: scuttle 100ms linear alternate infinite;
+}
+.bug-field .legs-b {
+  animation-direction: alternate-reverse;
+}
+.bug-field button:disabled {
+  pointer-events: none;
+  opacity: 1;
+}
+.bug-field button:disabled svg {
+  animation: squash 360ms ease-out forwards;
+}
+@keyframes scuttle {
+  from {
+    transform: translateY(-2px);
+  }
+  to {
+    transform: translateY(2px);
+  }
+}
+@keyframes squash {
+  30% {
+    scale: 1.22 0.55;
+  }
+  100% {
+    scale: 0.3;
+    opacity: 0;
+  }
+}

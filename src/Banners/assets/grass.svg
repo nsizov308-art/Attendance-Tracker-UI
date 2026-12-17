@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="150" viewBox="0 0 180 150">
+  <g fill="#4a8f3a" opacity=".32">
+    <path id="grass" d="M19 26q0-5-6-10 7 2 9 7 0-7 5-12l-2 12q4-6 10-5-6 2-8 8z"/>
+    <use href="#grass" x="85" y="62"/>
+    <use href="#grass" transform="translate(30 100) scale(.8)"/>
+    <path d="M145 39q6-10 15-8-4 9-15 8M23 79q-6-7-12-5 3 6 12 5"/>
+  </g>
+  <g fill="#fff5c3" opacity=".6">
+    <circle cx="80" cy="42" r="2"/><circle cx="85" cy="38" r="1.5"/>
+    <circle cx="154" cy="121" r="2"/><circle cx="147" cy="123" r="1.5"/>
+  </g>
+</svg>

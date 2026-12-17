@@ -1,0 +1,58 @@
+.ad-modal {
+  width: min(500px, 94vw);
+  padding: clamp(16px, 4vw, 26px);
+}
+.ad-modal h2 {
+  margin-bottom: 16px;
+}
+.ad-player {
+  width: min(1100px, 94vw, 165dvh);
+  padding: 0;
+  border: 0;
+  background: #101927;
+  color: white;
+}
+.ad-player video,
+.ad-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  text-align: center;
+}
+.ad-bar {
+  position: absolute;
+  inset: 12px 12px auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+.ad-bar span,
+.ad-bar button {
+  background: #101927d9;
+  border: 1px solid #ffffff40;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 9px;
+}
+.ad-bar button {
+  width: 42px;
+  height: 42px;
+}
+.ad-play {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  color: #192942;
+  white-space: nowrap;
+}
+.ad-modal input {
+  font: 14px/1.5 Consolas, monospace;
+}
+.ad-modal button {
+  justify-content: center;
+}
+body:has(.ad-modal[open]) {
+  overflow: hidden;
+}

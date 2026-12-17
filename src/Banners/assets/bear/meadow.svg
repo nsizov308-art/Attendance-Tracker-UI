@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9ad7ec"/><stop offset="1" stop-color="#fffad5"/></linearGradient>
+    <path id="pine" d="M0 0L-20 45H-12L-30 80H-16L-37 117H37L16 80H30L12 45H20Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H760V350H0Z"/>
+  <circle cx="605" cy="74" r="44" fill="#fff1a7"/>
+  <path fill="#fff" opacity=".8" d="M310 85Q312 61 345 64C355 15 426 22 427 65Q466 56 471 85Z M510 112Q515 97 535 98Q555 61 585 95Q617 91 620 112Z"/>
+  <path d="M0 175Q155 66 354 165T760 116V350H0" fill="#8bbcaf"/>
+  <g fill="#4a8d75"><use href="#pine" x="431" y="115"/><use href="#pine" x="477" y="144"/><use href="#pine" x="702" y="69"/><use href="#pine" x="751" y="102"/></g>
+  <path d="M0 236Q190 160 374 211T760 184V350H0" fill="#b5d46e"/>
+  <path d="M0 275Q210 323 415 264T760 280V350H0" fill="#86b556"/>
+  <path d="M0 323Q270 254 499 315T760 286V350H0" fill="#689946"/>
+  <path d="M362 290l-7-13 12 9 10-17-4 22M724 316l-10-25 16 15 11-27-4 36M513 333l-5-17 10 10 10-15-5 22" fill="#427842"/>
+</svg>

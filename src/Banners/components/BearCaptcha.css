@@ -1,0 +1,74 @@
+.bear-game {
+  width: min(760px, 94vw);
+  padding: 0;
+  border: none;
+  background: #fffaf0;
+  text-align: center;
+  color: #442d1c;
+}
+.bear-game h2 {
+  margin: 20px 12px 4px;
+  font-size: 25px;
+}
+.bear-game [role="status"] {
+  margin: 0 16px 18px;
+}
+.bear-field {
+  container-type: size;
+  position: relative;
+  height: clamp(185px, 43vw, 350px);
+  max-height: 60dvh;
+  overflow: hidden;
+  user-select: none;
+  background: url("../assets/bear/meadow.svg") center / 100% 100% no-repeat;
+}
+.bear-face {
+  position: absolute;
+  bottom: -1%;
+  left: 3%;
+  width: min(40%, 95cqh);
+  aspect-ratio: 1;
+  background: url("../assets/bear/bear.webp") left bottom / 200% 100% no-repeat;
+}
+.bear-face[data-open="true"] {
+  background-position: right bottom;
+}
+.honey-jar {
+  position: absolute;
+  left: 81%;
+  top: 67%;
+  width: 16%;
+  min-width: 60px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 6px 4px #61461945);
+}
+.honey-jar:active {
+  cursor: grabbing;
+}
+.honey-jar img {
+  width: 100%;
+  pointer-events: none;
+}
+.honey-jar[data-fed="true"] {
+  left: calc(3% + min(18cqw, 42.75cqh));
+  top: auto;
+  bottom: min(17cqw, 40cqh);
+  transform: translate(-50%, 50%);
+  animation: swallow 450ms ease-in forwards;
+}
+@keyframes swallow {
+  to { transform: translate(-50%, 50%) scale(0); opacity: 0; }
+}
+.bear-face[data-fed="true"] {
+  animation: chew 420ms 400ms both;
+}
+@keyframes chew {
+  0% { background-position: right bottom; }
+  1%, 100% { background-position: left bottom; }
+  50% { transform: translateY(6%) rotate(-4deg); }
+}
