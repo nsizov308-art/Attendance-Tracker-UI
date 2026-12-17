@@ -1,13 +1,15 @@
 #root:has(> .aquarium-column) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(258px, 21vw, 340px);
-  grid-template-areas: "head head" "journal tank";
+  grid-template-areas: "head head" "journal tank" "banner tank";
+  grid-template-rows: auto max-content 1fr;
 }
 #root:has(> .aquarium-column) > header {
   grid-area: head;
 }
 #root:has(> .aquarium-column) > main {
   grid-area: journal;
+  padding-bottom: 0;
   width: 100%;
   margin: 0 auto;
   min-width: 0;
@@ -203,7 +205,8 @@
 @media (max-width: 1220px) {
   #root:has(> .aquarium-column) {
     grid-template-columns: 100%;
-    grid-template-areas: "head" "journal" "tank";
+    grid-template-areas: "head" "journal" "banner" "tank";
+    grid-template-rows: auto;
   }
   .aquarium-column {
     position: relative;
@@ -211,13 +214,10 @@
     width: min(94%, 420px);
     margin: 0 auto 24px;
   }
-  #root:has(> .aquarium-column) > .attendance-feed {
-    grid-row: 4;
-  }
 }
 @media (max-width: 1050px) {
   #root:has(> .aquarium-column) {
-    grid-template-areas: "head" "feed" "journal" "tank";
+    grid-template-areas: "head" "feed" "journal" "banner" "tank";
   }
   #root:has(> .aquarium-column) > .attendance-feed {
     grid-area: feed;

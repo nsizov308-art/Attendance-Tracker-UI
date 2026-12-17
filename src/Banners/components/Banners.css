@@ -1,0 +1,60 @@
+.rgb-banner {
+  grid-area: banner;
+  align-self: start;
+  justify-self: center;
+  width: min(1028px, calc(100% - 72px));
+  margin: 26px 0 42px;
+  padding: 25px 8px;
+  border-radius: 14px;
+  text-align: center;
+  font:
+    900 clamp(16px, 2vw, 26px) / 1.25 "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+.rgb-banner,
+nav .support-button {
+  color: #fff;
+  -webkit-text-stroke: 2px #12112dcc;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 5px #12112dbf;
+  text-decoration: none;
+  background: linear-gradient(
+    105deg,
+    #ff005d,
+    #ff7700,
+    #00e780,
+    #00bfff,
+    #6335ff,
+    #ee00ff,
+    #ff005d
+  );
+  background-size: 200% 100%;
+  box-shadow: 0 5px 20px #7733ff59;
+  transition: transform 160ms;
+}
+.rgb-banner:hover,
+nav .support-button:hover {
+  transform: translateY(-2px);
+}
+.rgb-banner:active,
+nav .support-button:active {
+  transform: translateY(1px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rgb-banner,
+  nav .support-button {
+    animation: rgb-shift 4s linear infinite;
+  }
+}
+@keyframes rgb-shift {
+  to {
+    background-position: 200% 0;
+  }
+}
+@media (max-width: 760px) {
+  .rgb-banner {
+    width: calc(100% - 40px);
+    margin: 20px 0 28px;
+  }
+}
