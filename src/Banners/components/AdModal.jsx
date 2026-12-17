@@ -10,36 +10,39 @@ const videos = import.meta.glob("../assets/videos/*.{mp4,webm,MP4,WEBM}", {
   eager: true,
   import: "default",
 });
+const videoPaths = Object.keys(videos).sort();
+const captchaTypes = captchas.map((item) => item.type);
 const delay = 4;
 const history = new Map();
 
-function pickNext(key, items) {
+function nextInCycle(key, items) {
+  if (!items.length) return;
   let previous = history.get(key);
   try {
-    previous ??= sessionStorage.getItem(key);
+    previous ??= localStorage.getItem(key);
   } catch {
     // Если хранилище отключено, используем историю текущей страницы.
   }
-  const choices =
-    items.length > 1 ? items.filter((item) => item !== previous) : items;
-  return choices[Math.floor(Math.random() * choices.length)];
+  const index = items.indexOf(previous);
+  return items[(index + 1) % items.length];
 }
 
 function remember(key, value) {
-  history.set(key, value);
   try {
-    sessionStorage.setItem(key, value);
+    localStorage.setItem(key, value);
+    history.delete(key);
   } catch {
-    // История в памяти продолжает работать.
+    history.set(key, value);
   }
 }
 
 export default function AdModal() {
   const dialog = useRef(null);
   const video = useRef(null);
-  const [videoUrl] = useState(() =>
-    pickNext("attendance.lastVideo", Object.values(videos)),
+  const [videoPath] = useState(() =>
+    nextInCycle("attendance.lastVideo", videoPaths),
   );
+  const videoUrl = videos[videoPath];
   const [captcha, setCaptcha] = useState(null);
   const lastTime = useRef(0);
   const played = useRef(0);
@@ -48,10 +51,7 @@ export default function AdModal() {
   const [unavailable, setUnavailable] = useState(!videoUrl);
 
   function showCaptcha() {
-    const type = pickNext(
-      "attendance.lastCaptcha",
-      captchas.map((item) => item.type),
-    );
+    const type = nextInCycle("attendance.lastCaptcha", captchaTypes);
     remember("attendance.lastCaptcha", type);
     setCaptcha(captchas.find((item) => item.type === type));
   }
@@ -80,7 +80,7 @@ export default function AdModal() {
     dialog.current.showModal();
     const player = video.current;
     if (player) {
-      remember("attendance.lastVideo", videoUrl);
+      remember("attendance.lastVideo", videoPath);
       player.volume = 0.45;
       play();
     }
